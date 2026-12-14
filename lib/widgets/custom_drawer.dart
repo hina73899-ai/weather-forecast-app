@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../utils/App-colors.dart';
-import '../views/home_screen.dart';
+import '../utils/app_colors.dart';
+// import '../views/home_screen.dart';
 import '../views/radar_screen.dart';
 import 'location_screen.dart';
 
@@ -13,7 +13,7 @@ class CustomDrawer extends StatefulWidget {
 }
 
 class _CustomDrawerState extends State<CustomDrawer> {
-  @override
+  // @override
   late final double drawerWidth = MediaQuery.of(context).size.width * 0.80;
   @override
   Widget build(BuildContext context) {
@@ -23,12 +23,13 @@ class _CustomDrawerState extends State<CustomDrawer> {
       decoration:  BoxDecoration(
 
         gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
           colors: [
             AppColors.drawerGradientStart,
             AppColors.drawerGradientEnd,
           ],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
+
         ),
       ),
       child: Drawer(
@@ -210,7 +211,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
       leading: Container(
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.08),
+          color: Colors.white.withValues(alpha: 0.08),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(icon, color: const Color(0xFF29B6F6), size: 20),

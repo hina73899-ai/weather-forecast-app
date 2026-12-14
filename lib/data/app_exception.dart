@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+// import 'package:material_ui/material_ui.dart';
 
 class AppException implements Exception {
  final String? _message;
@@ -6,7 +6,7 @@ class AppException implements Exception {
      AppException([this._message, this._prefix]);
  @override
   String toString() {
-   if(_message == null || _message!.isEmpty) {
+   if(_message == null || _message.isEmpty) {
      return '$_prefix';
    }
    return '$_message: $_prefix';

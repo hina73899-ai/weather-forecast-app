@@ -5,7 +5,7 @@ import '../data/network/network_api_services.dart';
 import '../res/app_url.dart';
 
 class AuthRepository {
-  BaseApiServices _apiServices = NetworkApiServices();
+  final BaseApiServices _apiServices = NetworkApiServices();
 
   Future<dynamic> loginApi(dynamic data) async {
 
@@ -14,7 +14,7 @@ class AuthRepository {
           data);
       return response;
     } catch (e) {
-      throw e;
+      throw ('failed to load login api');
 
     }
 
@@ -26,7 +26,7 @@ class AuthRepository {
           data);
       return response;
     } catch (e) {
-      throw e;
+      throw ('failed to load register api');
 
     }
 

@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../utils/App-colors.dart';
+// import '../utils/App-colors.dart';
 
 class LocationScreen extends StatefulWidget {
   const LocationScreen({super.key});
@@ -139,7 +139,7 @@ class _LocationScreenState extends State<LocationScreen> {
         final placemarks = await geocoding.placemarkFromCoordinates(
           position.latitude,
           position.longitude,
-        );;
+        );
 
         if (placemarks.isNotEmpty) {
           final place = placemarks.first;
@@ -726,9 +726,7 @@ class _LocationScreenState extends State<LocationScreen> {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(
-                    0.05,
-                  ),
+                  color: Colors.white.withValues(alpha: 0.05),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(

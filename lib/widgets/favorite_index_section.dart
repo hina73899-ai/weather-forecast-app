@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/weather_model.dart';
 import 'favorite_index_edit_screen.dart';
 import 'top_right_notched_badge.dart'; // Apna path adjust kar lein
@@ -134,8 +134,8 @@ class _IndexCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 95,
-      padding: const EdgeInsets.all(10),
+      height: 115,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(16),
@@ -144,38 +144,45 @@ class _IndexCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: SizedBox(
+              width: 70,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Icon(icon, color: Colors.white, size: 22),
-                  if (topTag != null) ...[
-                    const SizedBox(width: 4),
-                    Text(
-                      topTag!,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  Row(
+                    children: [
+                      Icon(icon, color: Colors.white, size: 22),
+                      if (topTag != null) ...[
+                        const SizedBox(width: 4),
+                        Text(
+                          topTag!,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: const BoxDecoration(
+                      color: Colors.black26,
+                      shape: BoxShape.circle,
                     ),
-                  ],
+                    child: const Icon(
+                      Icons.arrow_forward,
+                      color: Colors.white,
+                      size: 10,
+                    ),
+                  ),
                 ],
               ),
-              Container(
-                padding: const EdgeInsets.all(2),
-                decoration: const BoxDecoration(
-                  color: Colors.black26,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.arrow_forward,
-                  color: Colors.white,
-                  size: 10,
-                ),
-              ),
-            ],
+            ),
           ),
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,

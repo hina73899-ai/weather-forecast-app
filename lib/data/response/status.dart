@@ -1,1 +1,1 @@
-enum Status {Loading, Complete, Error}
+enum Status {loading, complete, error}

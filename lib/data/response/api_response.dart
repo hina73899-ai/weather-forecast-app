@@ -8,13 +8,13 @@ class ApiResponse<T> {
   ApiResponse([this.status, this.data, this.message]);
 
   // Loading State
-  ApiResponse.Loading() : status = Status.Loading;
+  ApiResponse.loading() : status = Status.loading;
 
   // Completed State
-  ApiResponse.Completed(this.data) : status = Status.Complete;
+  ApiResponse.completed(this.data) : status = Status.complete;
 
   // Error State
-  ApiResponse.Error(this.message) : status = Status.Error;
+  ApiResponse.error(this.message) : status = Status.error;
 
   @override
   String toString() {

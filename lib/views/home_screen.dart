@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../data/response/status.dart';
 import '../models/location_model.dart';
@@ -36,7 +36,6 @@ class _HomeScreenState extends State<HomeScreen> {
           .fetchWeatherApi("Lahore, Pakistan", 31.5497, 74.3436);
     });
   }
-
   @override
   void dispose() {
     _pageController.dispose();
@@ -102,18 +101,18 @@ class _HomeScreenState extends State<HomeScreen> {
     return Consumer<LocationViewModel>(
       builder: (context, value, child) {
         switch (value.weatherList.status) {
-          case Status.Loading:
+          case Status.loading:
             return const Center(
               child: CircularProgressIndicator(color: Colors.white),
             );
-          case Status.Error:
+          case Status.error:
             return Center(
               child: Text(
                 value.weatherList.message.toString(),
                 style: const TextStyle(color: Colors.white),
               ),
             );
-          case Status.Complete:
+          case Status.complete:
             final weather = value.weatherList.data!;
             return ListView(
               physics: const BouncingScrollPhysics(),

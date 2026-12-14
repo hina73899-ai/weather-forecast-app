@@ -1,8 +1,9 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../models/weather_model.dart';
+import 'daily_detail_screen.dart';
 import 'top_right_notched_badge.dart'; // Apni reusable file ka correct path add karein
 
 class DailyForecastGraphSection extends StatelessWidget {
@@ -67,9 +68,19 @@ class DailyForecastGraphSection extends StatelessWidget {
             top: 0,
             right: 0,
             child: TopRightNotchedBadge(
-              onTap: () {
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DailyDetailScreen(
+                        daily: daily,
+                        locationName: "53c, PIA Housing Society...",
+                      ),
+                    ),
+                  );
+                },
                 // Action for Detail tap
-              },
+
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -192,8 +203,8 @@ class DailyForecastGraphSection extends StatelessWidget {
                                   toIndex: 1,
                                   gradient: LinearGradient(
                                     colors: [
-                                      Colors.orangeAccent.withOpacity(0.4),
-                                      Colors.orangeAccent.withOpacity(0.05),
+                                      Colors.orangeAccent.withValues(alpha: 0.4),
+                                      Colors.orangeAccent.withValues(alpha: 0.05),
                                     ],
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
@@ -318,21 +329,24 @@ class DailyForecastGraphSection extends StatelessWidget {
                         ),
                       ),
                       onPressed: () {},
-                      child: const Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            "Show next 30 days",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
+                      child: const FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              "Show next 30 days",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 15,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 8),
-                          Icon(Icons.arrow_forward,
-                              color: Colors.white, size: 18),
-                        ],
+                            SizedBox(width: 8),
+                            Icon(Icons.arrow_forward,
+                                color: Colors.white, size: 18),
+                          ],
+                        ),
                       ),
                     ),
                   ),

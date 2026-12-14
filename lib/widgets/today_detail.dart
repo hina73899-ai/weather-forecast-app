@@ -1,8 +1,15 @@
-import 'package:flutter/material.dart';
-import 'top_right_notched_badge.dart'; // Apni reusable notch badge file ka path yahan add karein
+import 'package:material_ui/material_ui.dart';
+import 'top_right_notched_badge.dart'; // Import path check kar lein
 
-class TodayDetail extends StatelessWidget {
+class TodayDetail extends StatefulWidget {
   const TodayDetail({super.key});
+
+  @override
+  State<TodayDetail> createState() => _TodayDetailState();
+}
+
+class _TodayDetailState extends State<TodayDetail> {
+  bool _showInfo = false;
 
   @override
   Widget build(BuildContext context) {
@@ -14,44 +21,12 @@ class TodayDetail extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // Top-Right Curved Badge with Question Mark Icon
-          Positioned(
-            top: 0,
-            right: 0,
-            child: TopRightNotchedBadge(
-              onTap: () {
-                // Action jab question icon tap ho
-              },
-              child: Container(
-                width: 24,
-                height: 24,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: Colors.white70,
-                    width: 1.5,
-                  ),
-                ),
-                child: const Center(
-                  child: Text(
-                    "?",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-
+          // 1. MAIN CONTENT (Header + GridView Base Layer)
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Header Title
                 const Text(
                   "Today's detail",
                   style: TextStyle(
@@ -60,10 +35,7 @@ class TodayDetail extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-
                 const SizedBox(height: 16),
-
-                // Details Grid
                 GridView.count(
                   crossAxisCount: 2,
                   shrinkWrap: true,
@@ -127,6 +99,90 @@ class TodayDetail extends StatelessWidget {
               ],
             ),
           ),
+
+          // 2. TOP-RIGHT BADGE ICON LAYER
+          Positioned(
+            top: 0,
+            right: 0,
+            child: TopRightNotchedBadge(
+              onTap: () {
+                setState(() {
+                  _showInfo = !_showInfo;
+                });
+              },
+              child: Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: Colors.white70,
+                    width: 1.5,
+                  ),
+                ),
+                child: const Center(
+                  child: Text(
+                    "?",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+
+          // 3. OVERLAY MESSAGE DIALOG (Sab se aakhir mein rakha gaya hai taake GridView ke UPAR render ho)
+          if (_showInfo)
+            Positioned(
+              top: 10,
+              left: 12,
+              right: 48, // Notch badge ke sath overlap se bachane ke liye right space
+              child: Material(
+                elevation: 8, // Shadows and top z-index depth
+                color: Colors.transparent,
+                borderRadius: BorderRadius.circular(16),
+                child: Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFDCDFE3),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.white24),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Expanded(
+                        child: Text(
+                          "This is the general forecast for the entire day. To see more forecasts for each type of metric, select the metric you want to see.",
+                          style: TextStyle(
+                            color: Color(0xFF333A42),
+                            fontSize: 12,
+                            height: 1.3,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _showInfo = false;
+                          });
+                        },
+                        child: const Icon(
+                          Icons.close,
+                          size: 18,
+                          color: Color(0xFF555D66),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

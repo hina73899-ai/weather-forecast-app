@@ -1,18 +1,20 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../models/weather_model.dart';
+import 'hourly_detail_screen.dart';
 import 'top_right_notched_badge.dart'; // Apni reusable notch badge file import karein
 
 class HourlyForecastSection extends StatelessWidget {
   final HourlyWeather hourly;
   const HourlyForecastSection({super.key, required this.hourly});
 
+  // Updated time formatting to fix 12 AM -> 1 PM transition issue
   String _formatTime(String rawTime) {
     try {
       DateTime dt = DateTime.parse(rawTime);
-      return DateFormat('hh:mm').format(dt);
+      return DateFormat('h:mm').format(dt); // Handles 12-hour format cleanly
     } catch (_) {
       return rawTime;
     }
@@ -21,7 +23,7 @@ class HourlyForecastSection extends StatelessWidget {
   String _getPeriod(String rawTime) {
     try {
       DateTime dt = DateTime.parse(rawTime);
-      return DateFormat('a').format(dt);
+      return DateFormat('a').format(dt); // Dynamically returns AM or PM
     } catch (_) {
       return '';
     }
@@ -55,7 +57,15 @@ class HourlyForecastSection extends StatelessWidget {
             right: 0,
             child: TopRightNotchedBadge(
               onTap: () {
-                // Action for Detail click
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => HourlyDetailScreen(
+                      hourly: hourly,
+                      locationName: "53c, PIA Housing Society...",
+                    ),
+                  ),
+                );
               },
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
@@ -208,8 +218,8 @@ class HourlyForecastSection extends StatelessWidget {
                                     show: true,
                                     gradient: LinearGradient(
                                       colors: [
-                                        Colors.orangeAccent.withOpacity(0.35),
-                                        Colors.orangeAccent.withOpacity(0.0),
+                                        Colors.orangeAccent.withValues(alpha: 0.35),
+                                        Colors.orangeAccent.withValues(alpha: 0.0),
                                       ],
                                       begin: Alignment.topCenter,
                                       end: Alignment.bottomCenter,
@@ -291,23 +301,36 @@ class HourlyForecastSection extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 16.0),
                   child: Column(
                     children: [
-                      const Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                      const Wrap(
+                        alignment: WrapAlignment.center,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 10,
+                        runSpacing: 8,
                         children: [
-                          Icon(Icons.umbrella_outlined,
-                              color: Colors.white54, size: 16),
-                          SizedBox(width: 4),
-                          Text("Chance of rain",
-                              style: TextStyle(
-                                  color: Colors.white70, fontSize: 13)),
-                          SizedBox(width: 16),
-                          Text("|", style: TextStyle(color: Colors.white24)),
-                          SizedBox(width: 16),
-                          Icon(Icons.ac_unit, color: Colors.white54, size: 16),
-                          SizedBox(width: 4),
-                          Text("Chance of snow",
-                              style: TextStyle(
-                                  color: Colors.white70, fontSize: 13)),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.umbrella_outlined,
+                                  color: Colors.white54, size: 16),
+                              SizedBox(width: 4),
+                              Text("Chance of rain",
+                                  style: TextStyle(
+                                      color: Colors.white70, fontSize: 13)),
+                            ],
+                          ),
+                          Text("|",
+                              style: TextStyle(color: Colors.white24)),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.ac_unit,
+                                  color: Colors.white54, size: 16),
+                              SizedBox(width: 4),
+                              Text("Chance of snow",
+                                  style: TextStyle(
+                                      color: Colors.white70, fontSize: 13)),
+                            ],
+                          ),
                         ],
                       ),
                       const SizedBox(height: 10),

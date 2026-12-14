@@ -1,10 +1,10 @@
 
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MainTemperatureSection extends StatelessWidget {
   final double currentTemp;
-  const MainTemperatureSection({required this.currentTemp});
+  const MainTemperatureSection({super.key, required this.currentTemp});
 
   @override
   Widget build(BuildContext context) {

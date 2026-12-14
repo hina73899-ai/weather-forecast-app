@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:weather_forcast/view_models/aqi_view_model.dart';
 import 'package:weather_forcast/views/splash_screen.dart';
-
-// View Model import karein
 import 'view_models/location_view_model.dart';
 
 void main() {
@@ -21,6 +20,7 @@ void main() {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => LocationViewModel()),
+        ChangeNotifierProvider(create: (_) => AQIViewModel()),
         // Agar koi aur View Model hai to yahan add karein:
         // ChangeNotifierProvider(create: (_) => WeatherViewModel()),
       ],

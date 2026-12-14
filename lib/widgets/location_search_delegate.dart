@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/location_model.dart';
 import '../repository/location_search_repository.dart';
 

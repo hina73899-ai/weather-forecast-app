@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
-import 'top_right_notched_badge.dart'; // Apni file path yahan import karein
+import 'package:material_ui/material_ui.dart';
+import 'package:weather_forcast/widgets/aqi_map_screen.dart';
+import 'package:weather_forcast/widgets/aqi_ranking_screen.dart';
+import 'aqi_detail_screen.dart';
+import 'top_right_notched_badge.dart';
 
 class AQI extends StatelessWidget {
   const AQI({super.key});
@@ -13,43 +16,14 @@ class AQI extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
       ),
       child: Stack(
+        clipBehavior: Clip.none,
         children: [
-          // Reusable Top-Right Curved Badge Call
-          Positioned(
-            top: 0,
-            right: 0,
-            child: TopRightNotchedBadge(
-              onTap: () {
-                // Action for Detail click
-              },
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    "Detail",
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  SizedBox(width: 2),
-                  Icon(
-                    Icons.keyboard_double_arrow_right_rounded,
-                    color: Colors.white70,
-                    size: 14,
-                  ),
-                ],
-              ),
-            ),
-          ),
-
+          // 1. Bottom Content First
           Padding(
             padding: const EdgeInsets.all(18.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Section Title
                 const Text(
                   "AQI – Air Quality Index",
                   style: TextStyle(
@@ -60,7 +34,6 @@ class AQI extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
 
-                // Main Info Row (Avatar/Icon + AQI Value & Status)
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -83,39 +56,45 @@ class AQI extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.baseline,
-                            textBaseline: TextBaseline.alphabetic,
-                            children: [
-                              Text(
-                                "142",
-                                style: TextStyle(
-                                  color: Colors.orange.shade600,
-                                  fontSize: 32,
-                                  fontWeight: FontWeight.bold,
-                                  height: 1.0,
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.baseline,
+                              textBaseline: TextBaseline.alphabetic,
+                              children: [
+                                Text(
+                                  "142",
+                                  style: TextStyle(
+                                    color: Colors.orange.shade600,
+                                    fontSize: 32,
+                                    fontWeight: FontWeight.bold,
+                                    height: 1.0,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 8),
-                              const Text(
-                                "AQI (US Standard)",
-                                style: TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 13,
+                                const SizedBox(width: 8),
+                                const Text(
+                                  "AQI (US Standard)",
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 13,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                           const SizedBox(height: 6),
                           const Row(
                             children: [
-                              Text(
-                                "Unhealthy for sensitive\ngroups",
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.bold,
-                                  height: 1.2,
+                              Expanded(
+                                child: Text(
+                                  "Unhealthy for sensitive\ngroups",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                    height: 1.2,
+                                  ),
                                 ),
                               ),
                               SizedBox(width: 4),
@@ -134,7 +113,6 @@ class AQI extends StatelessWidget {
 
                 const SizedBox(height: 16),
 
-                // Description Paragraph
                 const Text(
                   "Everyone should reduce outdoor exercise. Close your windows to avoid dirty outdoor air. Sensitive groups should wear a mask outdoors. Run an air purifier.",
                   style: TextStyle(
@@ -146,7 +124,6 @@ class AQI extends StatelessWidget {
 
                 const SizedBox(height: 24),
 
-                // Pollutants Row
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -161,25 +138,84 @@ class AQI extends StatelessWidget {
 
                 const SizedBox(height: 24),
 
-                // Bottom Action Buttons
                 Row(
                   children: [
                     Expanded(
                       child: _ActionButton(
                         label: "AQI Map",
-                        onTap: () {},
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const AQIMapScreen(),
+                            ),
+                          );
+                          },
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: _ActionButton(
                         label: "AQI Ranking",
-                        onTap: () {},
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const AqiRankingScreen(),
+                            ),
+                          );
+                        },
                       ),
                     ),
                   ],
                 ),
               ],
+            ),
+          ),
+
+          // 2. Top-Right Badge Last (Ensures Top Z-Index Layer)
+          Positioned(
+            top: 0,
+            right: 0,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const AQIDetailScreen(),
+                  ),
+                );
+              },
+              child: TopRightNotchedBadge(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const AQIDetailScreen(),
+                    ),
+                  );
+                },
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      "Detail",
+                      style: TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    SizedBox(width: 2),
+                    Icon(
+                      Icons.keyboard_double_arrow_right_rounded,
+                      color: Colors.white70,
+                      size: 14,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ],
@@ -188,7 +224,6 @@ class AQI extends StatelessWidget {
   }
 }
 
-// Sub-widget for Pollutants
 class _PollutantItem extends StatelessWidget {
   final String label;
   final String value;
@@ -235,7 +270,6 @@ class _PollutantItem extends StatelessWidget {
   }
 }
 
-// Sub-widget for Bottom Buttons
 class _ActionButton extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
@@ -258,19 +292,22 @@ class _ActionButton extends StatelessWidget {
         ),
         elevation: 0,
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.bold,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-          ),
-          const SizedBox(width: 6),
-          const Icon(Icons.arrow_forward_rounded, size: 16),
-        ],
+            const SizedBox(width: 6),
+            const Icon(Icons.arrow_forward_rounded, size: 16),
+          ],
+        ),
       ),
     );
   }

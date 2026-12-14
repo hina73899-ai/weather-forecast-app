@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 class PageIndicatorSection extends StatelessWidget {
   final int activeIndex;
   final int totalPages;
   final ValueChanged<int> onDotTap;
 
-  const PageIndicatorSection({
+  const PageIndicatorSection({super.key, 
     required this.activeIndex,
     required this.totalPages,
     required this.onDotTap,
